@@ -14,6 +14,7 @@ www/nuvie/ is still written, for the stock picture-elements cards.
 from __future__ import annotations
 
 import io
+import gzip
 import os
 import re
 import tempfile
@@ -85,6 +86,26 @@ def write_atomic(path: Path, data: bytes) -> None:
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
+
+
+def ensure_gzip(path: Path) -> None:
+    """Keep <file>.gz beside a file, for aiohttp to send instead (a 3D model is about 7x smaller).
+
+    It carries the file's own timestamp: a different one means the file was replaced. A copy
+    that can't be renewed is removed, so an old one is never sent for a new file.
+    """
+    gz = path.with_name(f"{path.name}.gz")
+    stamp = path.stat().st_mtime_ns
+    try:
+        if gz.is_file() and gz.stat().st_mtime_ns == stamp:
+            return
+        write_atomic(gz, gzip.compress(path.read_bytes(), 6))
+        os.utime(gz, ns=(stamp, stamp))
+        # replaced while it was being packed: what was packed may be the old file
+        if path.stat().st_mtime_ns != stamp:
+            gz.unlink(missing_ok=True)
+    except OSError:
+        gz.unlink(missing_ok=True)
 
 
 def with_plan_copies(files: dict[str, bytes]) -> dict[str, bytes]:

@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -65,7 +66,7 @@ from .const import (
     STORAGE_VERSION,
     UPDATE_MINUTES,
 )
-from .bundle import plan_image_paths
+from .bundle import ensure_gzip, plan_image_paths
 from .cloud import NuvieAuthError, NuvieError
 from .sync import ENTITY_RE, RING, EntityInfo, SyncPlan, apply_links, link_key, linked_entities, plan_sync, summary, validate_manifest
 
@@ -130,7 +131,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(card), True)])
     # ?v= busts the browser cache when the integration is updated
     add_extra_js_url(hass, f"{CARD_URL}?v={integration.version}")
-    hass.data[DOMAIN] = {"links": Links(hass), "updaters": {}}
+    hass.data[DOMAIN] = {"links": Links(hass), "updaters": {}, "gzip": asyncio.Lock()}
     await links(hass).async_load()
     hass.http.register_view(NuvieManifestView())
     hass.http.register_view(NuvieModelView())
@@ -320,6 +321,8 @@ class NuvieModelView(HomeAssistantView):
         path = data_dir(hass) / MODEL_FILE
         if not await hass.async_add_executor_job(path.is_file):
             return self.json_message("No 3D model yet (connected to Nuvie: it's still being built, or your plan has no 3D export; unzipped: tick 'Include the 3D model' when exporting)", 404)
+        async with hass.data[DOMAIN]["gzip"]:
+            await hass.async_add_executor_job(ensure_gzip, path)
         return web.FileResponse(path, headers={"Content-Type": "model/gltf-binary", "Cache-Control": "no-cache"})
 
 

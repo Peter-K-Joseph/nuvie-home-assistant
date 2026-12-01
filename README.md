@@ -5,6 +5,8 @@ The house you planned in [Nuvie Planner](https://planner.nuvie.in), in Home Assi
 - **Floors and rooms.** The plan's storeys and rooms become Home Assistant floors and areas. Ones with the same name are reused; nothing is renamed or deleted.
 - **Devices in their rooms.** Lights and devices you linked to an entity in Nuvie go into their room, if they don't have one yet.
 - **A 3D card** (`custom:nuvie-home-card`): the house with every linked device on it, live. Lights that are on glow and light their room, and tapping a light, switch or fan toggles it.
+- **A full-screen dashboard.** `look: black` is a dark house lit by the lamps that are on, with tabs for rooms, devices and cameras (on a phone, a sheet that drags up).
+- **Cameras.** Tap one to watch it live on the card; **POV** shows its picture on the house from where the camera is in the plan.
 - **Security at a glance.** A triggered alarm or smoke turns the house red and names the room, motion lights up its room, a doorbell ring shows a banner, and a camera button shows what each camera covers.
 - **Always up to date.** Connected to your Nuvie account, Home Assistant checks for a newer plan every 10 minutes and syncs it on its own.
 
@@ -38,6 +40,28 @@ type: custom:nuvie-home-card
 # weather_entity: weather.home
 # show_settings: true   # the sliders button (quality, time, weather per device)
 # show_coverage: false  # draw what each camera sees
+# look: auto            # auto | black: a dark house on black, lit by the lamps that are on
+# fill: false           # fill the screen (a panel view with only this card)
+# panel: false          # Rooms / Devices / Cameras tabs
+# tabs:                 # more tabs in the panel
+#   - name: Media
+#     entities: [media_player.tv]
+# idle_rotate: false    # turn slowly after this many seconds untouched (true = 45)
+# camera_tap: popup     # popup: a tapped camera plays on the card | details: Home Assistant's dialog
+# readouts:             # values over the view
+#   - entity: sensor.living_room_temperature
+# shortcuts:            # buttons over the view: an entity or a dashboard path
+#   - entity: camera.front_door
+```
+
+For a wall tablet, make a dashboard with a **Panel (single card)** view and use:
+
+```yaml
+type: custom:nuvie-home-card
+look: black
+fill: true
+panel: true
+idle_rotate: 60
 ```
 
 Admins get a pencil button on the card to link any device to an entity from a list. Those links are kept in Home Assistant and win over the plan's.
