@@ -5,8 +5,8 @@ The house you planned in [Nuvie Planner](https://planner.nuvie.in), in Home Assi
 - **Floors and rooms.** The plan's storeys and rooms become Home Assistant floors and areas. Ones with the same name are reused; nothing is renamed or deleted.
 - **Devices in their rooms.** Lights and devices you linked to an entity in Nuvie go into their room, if they don't have one yet.
 - **A 3D card** (`custom:nuvie-home-card`): the house with every linked device on it, live. Lights that are on glow and light their room, and tapping a light, switch or fan toggles it.
-- **A full-screen dashboard.** `look: black` is a dark house lit by the lamps that are on, with tabs for rooms, devices and cameras (on a phone, a sheet that drags up).
-- **Cameras.** Tap one to watch it live on the card; **POV** shows its picture on the house from where the camera is in the plan, and it turns with the camera as you pan, tilt and zoom.
+- **A full-screen dashboard.** The house stands on its ground under the real sky, sun and weather, seen as through the 3D view's own lens. `look: black` is a dark house lit by the lamps that are on, with tabs for rooms, devices and cameras (on a phone, a sheet that drags up).
+- **Cameras.** Tap one to watch it live on the card; **POV** shows its picture on the house from where the camera is in the plan, and it turns with the camera as you pan, tilt and zoom. **Align 3D** on the pad moves only the 3D view until it matches the camera's picture, **Set default** keeps that spot, and **Default** turns the camera back there.
 - **Security at a glance.** A triggered alarm or smoke turns the house red and names the room, motion lights up its room, a doorbell ring shows a banner, and a camera button shows what each camera covers.
 - **Always up to date.** Connected to your Nuvie account, Home Assistant checks for a newer plan every 10 minutes and syncs it on its own.
 
