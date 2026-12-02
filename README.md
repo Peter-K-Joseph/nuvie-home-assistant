@@ -48,6 +48,9 @@ type: custom:nuvie-home-card
 #     entities: [media_player.tv]
 # idle_rotate: false    # turn slowly after this many seconds untouched (true = 45)
 # camera_tap: popup     # popup: a tapped camera plays on the card | details: Home Assistant's dialog
+# sky: true             # the live sky: the real sun and moon, stars, clouds, rain, fog
+# ptz: [camera.porch]   # cameras that pan / tilt / zoom (false: none; default: Frigate and ONVIF cameras)
+# panel_view: grid      # grid | list (each screen remembers its own pick)
 # readouts:             # values over the view
 #   - entity: sensor.living_room_temperature
 # shortcuts:            # buttons over the view: an entity or a dashboard path
