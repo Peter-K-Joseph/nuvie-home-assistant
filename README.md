@@ -6,7 +6,7 @@ The house you planned in [Nuvie Planner](https://planner.nuvie.in), in Home Assi
 - **Devices in their rooms.** Lights and devices you linked to an entity in Nuvie go into their room, if they don't have one yet.
 - **A 3D card** (`custom:nuvie-home-card`): the house with every linked device on it, live. Lights that are on glow and light their room, and tapping a light, switch or fan toggles it.
 - **A full-screen dashboard.** `look: black` is a dark house lit by the lamps that are on, with tabs for rooms, devices and cameras (on a phone, a sheet that drags up).
-- **Cameras.** Tap one to watch it live on the card; **POV** shows its picture on the house from where the camera is in the plan.
+- **Cameras.** Tap one to watch it live on the card; **POV** shows its picture on the house from where the camera is in the plan, and it turns with the camera as you pan, tilt and zoom.
 - **Security at a glance.** A triggered alarm or smoke turns the house red and names the room, motion lights up its room, a doorbell ring shows a banner, and a camera button shows what each camera covers.
 - **Always up to date.** Connected to your Nuvie account, Home Assistant checks for a newer plan every 10 minutes and syncs it on its own.
 
@@ -51,6 +51,7 @@ type: custom:nuvie-home-card
 # sky: true             # the live sky: the real sun and moon, stars, clouds, rain, fog
 # ptz: [camera.porch]   # cameras that pan / tilt / zoom (false: none; default: Frigate and ONVIF cameras)
 # panel_view: grid      # grid | list (each screen remembers its own pick)
+# people: true          # who's home: initials in circles (default: on with fill or panel)
 # readouts:             # values over the view
 #   - entity: sensor.living_room_temperature
 # shortcuts:            # buttons over the view: an entity or a dashboard path
